@@ -1,5 +1,7 @@
 target
 .env
 .env.*
-.env.example
-/config.toml
+!.env.example
+config.toml
+config.*.toml
+!config.example.toml
