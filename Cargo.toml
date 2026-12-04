@@ -1,0 +1,51 @@
+[package]
+name = "{{project-name}}"
+version = "0.1.0"
+edition = "2024"
+authors = ["{{authors}}"]
+
+[dependencies]
+anyhow = "1"
+axum = "0.8"
+{% if use_chrono -%}
+chrono = { version = "0.4", features = ["serde"] }
+{%- endif %}
+config = "0.15"
+dotenvy = "0.15"
+{% if use_embed -%}
+mime_guess = "2.0"
+{%- endif %}
+num_cpus = "1.17"
+{% if use_embed -%}
+rust-embed = "8.14"
+{%- endif %}
+serde = { version = "1", features = ["derive"] }
+{% if use_json -%}
+serde_json = "1"
+{%- endif %}
+sqlx = { version = "0.9", features = [
+    "runtime-tokio",
+    "postgres",
+    {% if use_uuid -%}
+    "uuid",
+    {%- endif %}
+    {% if use_chrono -%}
+    "chrono",
+    {%- endif %}
+    {% if use_json -%}
+    "json",
+    {%- endif %}
+] }
+thiserror = "2"
+tokio = { version = "1", features = [
+    "macros",
+    "rt-multi-thread",
+    "net",
+    "time",
+    "signal",
+] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+{% if use_uuid -%}
+uuid = { version = "1", features = ["serde", "v7"] }
+{%- endif %}

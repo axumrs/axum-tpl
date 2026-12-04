@@ -1,0 +1,29 @@
+[template]
+# 指定最低兼容的 cargo-generate 版本
+#cargo_generate_version = ">=0.26.0"
+# 生成新项目时排除模板自身配置文件或模板专属 CI
+exclude = ["cargo-generate.toml", ".github/workflows/template-check.yml"]
+
+[placeholders.use_embed]
+type = "bool"
+prompt = "是否开启 rust-embed 支持？"
+default = true
+
+[placeholders.use_uuid]
+type = "bool"
+prompt = "是否开启 uuid(v7) 支持？"
+default = true
+
+[placeholders.use_chrono]
+type = "bool"
+prompt = "是否开启 chrono 支持？"
+default = true
+
+[placeholders.use_json]
+type = "bool"
+prompt = "是否开启 json 支持？"
+default = true
+
+#[hooks]
+# 渲染模板后运行的 Rhai 脚本（可选，用于条件删改文件或做初始化）
+#post = ["scripts/init.rhai"]

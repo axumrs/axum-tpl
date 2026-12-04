@@ -1,0 +1,5 @@
+{% if use_embed -%}
+你启用了 rust-embed，可以把本文件删除（目录要保留）
+{%- else -%}
+你没有启用 rust-embed，可以放心删除本目录
+{%- endif %}
