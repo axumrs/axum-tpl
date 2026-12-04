@@ -26,3 +26,7 @@ cargo generate --git https://github.com/axumrs/axum-tpl
 🔸   Initializing a fresh Git repository
 ✨   Done! New project created /tmp/hello-world
 ```
+
+## 配置
+
+支持 TOML 文件（`config.toml`）、`.env` 文件和直接给出环境变量来配置。选择其中一种就行。创建项目之后，你可以直接修改 `.env.example` 或者 `config.example.toml` 文件名即可，记得把配置改成你实际配置。 
