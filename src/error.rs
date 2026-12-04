@@ -17,6 +17,11 @@ pub enum Error {
     SerdeJson(#[from] serde_json::Error),
     {%- endif %}
 
+    {% if use_askama -%}
+    #[error("模版错误")]
+    Template(#[from]askama::Error),
+    {%- endif %}
+
     #[error("数据库错误")]
     Database(#[from] sqlx::Error),
 

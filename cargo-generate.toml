@@ -2,7 +2,15 @@
 # 指定最低兼容的 cargo-generate 版本
 #cargo_generate_version = ">=0.26.0"
 # 生成新项目时排除模板自身配置文件或模板专属 CI
-exclude = ["cargo-generate.toml", ".github/workflows/template-check.yml"]
+exclude = [
+    "cargo-generate.toml", 
+    ".github/workflows/template-check.yml", 
+]
+ignore = [
+      #".hooks/post_generate.rhai",
+      ".env",
+      "config.toml",
+]
 
 [placeholders.use_embed]
 type = "bool"
@@ -24,6 +32,10 @@ type = "bool"
 prompt = "是否开启 json 支持？"
 default = true
 
-#[hooks]
-# 渲染模板后运行的 Rhai 脚本（可选，用于条件删改文件或做初始化）
-#post = ["scripts/init.rhai"]
+[placeholders.use_askama]
+type = "bool"
+prompt = "是否使用 askama 模版引擎"
+default = true
+
+[hooks]
+post = [".cargo-generate-hooks/post_generate.rhai"]
