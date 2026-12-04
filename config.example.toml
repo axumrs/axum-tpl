@@ -1,0 +1,6 @@
+addr = "127.0.0.1:9527"
+# log = ""
+
+[db]
+dsn = "postgres://postgres:postgres@127.0.0.1:5432/postgres"
+max_conns = 5
