@@ -7,7 +7,6 @@ exclude = [
     ".github/workflows/template-check.yml", 
 ]
 ignore = [
-      #".hooks/post_generate.rhai",
       ".env",
       "config.toml",
 ]

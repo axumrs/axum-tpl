@@ -9,4 +9,4 @@ if !use_askama {
     system::command("rm", ["-rf", "templates"]);
 }
 
-system::command("rm", ["-rf", ".cargo-generate-hooks"]);
+// system::command("rm", ["-rf", ".cargo-generate-hooks"]);

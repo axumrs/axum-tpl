@@ -3,7 +3,6 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Config {
     pub addr: String,
-    pub log: Option<String>,
     pub db: DbConfig,
 }
 

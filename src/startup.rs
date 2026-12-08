@@ -6,16 +6,14 @@ pub fn load_config() -> anyhow::Result<config::Config> {
     config::Config::load()
 }
 
-pub fn init_log(log: &Option<String>) {
+pub fn init_log() {
+    let default_filter = format!(
+        "info,{}=debug",
+        env!("CARGO_CRATE_NAME").replace('-', "_")
+    );
     tracing_subscriber::registry()
         .with(
-            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| {
-                if let Some(log_lv) = log {
-                    log_lv.into()
-                } else {
-                    format!("{}=debug", env!("CARGO_CRATE_NAME")).into()
-                }
-            }),
+            tracing_subscriber::EnvFilter::try_from_default_env().unwrap_or_else(|_| default_filter.into()),
         )
         .with(tracing_subscriber::fmt::layer())
         .init();

@@ -13,9 +13,8 @@ chrono = { version = "0.4", features = ["serde"] }
 config = "0.15"
 dotenvy = "0.15"
 {% if use_embed -%}
-mime_guess = "2.0"
+mime_guess = "2"
 {%- endif %}
-num_cpus = "1.17"
 {% if use_embed -%}
 rust-embed = "8.14"
 {%- endif %}
@@ -44,6 +43,7 @@ tokio = { version = "1", features = [
     "time",
     "signal",
 ] }
+tokio-util = { version = "0.7", features = ["rt"]}
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 {% if use_uuid -%}

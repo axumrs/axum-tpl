@@ -1,0 +1,19 @@
+# Rust 编译产物与依赖缓存
+target/
+**/*.rs.bk
+*.pdb
+
+# 依赖锁文件（体积大、纯哈希信息，极易占满 4K 上下文）
+Cargo.lock
+
+# 常见环境与本地数据文件（含敏感信息或无代码价值）
+.env
+.env.*
+*.sqlite
+*.sqlite3
+*.db
+*.log
+
+# 前端静态资源构建产物（如果项目含 Tailwind / 前端静态目录）
+node_modules/
+dist/
