@@ -1,7 +1,6 @@
-{% unless use_embed -%}
-// 当前没有启用 rust-embed，你可以放心地删除 asset 模块
-{%- endunless %}
+{% if use_embed -%}
 pub mod asset;
+{%- endif %}
 mod config;
 mod error;
 pub mod router;

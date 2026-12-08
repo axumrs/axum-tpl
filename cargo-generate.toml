@@ -9,6 +9,7 @@ exclude = [
 ignore = [
       ".env",
       "config.toml",
+      ".cargo-generate-hooks/post_generate.rhai",
 ]
 
 [placeholders.use_db]
@@ -41,5 +42,5 @@ type = "bool"
 prompt = "是否使用 askama 模版引擎"
 default = true
 
-[hooks]
-post = [".cargo-generate-hooks/post_generate.rhai"]
+#[hooks]
+#post = [".cargo-generate-hooks/post_generate.rhai"]

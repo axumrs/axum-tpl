@@ -23,7 +23,11 @@ async fn run() -> anyhow::Result<()> {
 
     // WEB 服务
     let mut web_handle = tokio::spawn(async move {
+        {% if use_embed -%}
+        let app = router::new(state).fallback({{crate_name}}::asset::static_handler);
+        {%- else -%}
         let app = router::new(state);
+        {%- endif %}
         tracing::info!("{:?} 服务运行于 http://{addr}", env!("CARGO_BIN_NAME"));
         axum::serve(listener, app)
             .with_graceful_shutdown(async move {

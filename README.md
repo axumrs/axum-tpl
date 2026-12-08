@@ -15,6 +15,8 @@ cargo generate --git https://github.com/axumrs/axum-tpl
 cargo generate --git https://github.com/axumrs/axum-tpl --name my_app
 ```
 
+> 提示：创建完项目之后，记得运行目录清理脚本，比如在 Linux 中运行 `bash cleanup.sh`
+
 ## 模板特性与交互选项
 
 生成项目时可通过 `cargo-generate` 按需开启或关闭以下特性：
@@ -83,7 +85,9 @@ RUST_LOG=info,my_app=debug,sqlx=warn cargo run
 ## 特别说明
 
 - `.cargo-generate-hooks`：由 cargo-generate 在生成项目阶段执行 hooks 时使用。为减少生成过程中的额外交互确认，脚本中未强制自动删除该目录；生成后的项目不会受其影响，如需保持目录整洁可安全地删除。
-- `src/asset.rs` 与 `src/lib.rs`：未启用 `use_embed` 时会保留模块声明与提示注释，方便后续按需补全或清理。
+- `cleanup.*`：用于清理生成的项目，因为本模板内置了一些功能，如果你关闭了某些功能，而那些功能所需要的目录、文件还存在，通过这个脚本就可以进行快速清理
+    - `cleanup.sh`：用于在 Linux/WSL/Mac 环境中使用：`bash cleanup.sh`
+    - `cleanup.ps1`：用于在 Windows 环境中使用
 
 ## 使用示例
 
