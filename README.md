@@ -19,6 +19,8 @@ cargo generate --git https://github.com/axumrs/axum-tpl --name my_app
 
 生成项目时可通过 `cargo-generate` 按需开启或关闭以下特性：
 
+- `use_db`：是否使用数据库（sqlx + PostgreSQL）。
+
 - `use_embed`：是否启用 `rust-embed` 与 `mime_guess` 静态资源嵌入（对应 `src/asset.rs`）。
 
 - `use_uuid`：是否启用 `uuid`（`v7`、`serde`）及 `sqlx` 的 `uuid` feature。
