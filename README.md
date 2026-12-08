@@ -78,9 +78,26 @@ RUST_LOG=info,my_app=debug,sqlx=warn cargo run
 
 ### 支持优雅关机
 
-我们为 axum 实现了优雅关机，为了便于演示，里面还有一个用于演示的任务，实际开发中，你可以把空上演示任务删，只保留 web 服务即可。
+我们为 axum 实现了优雅关机，为了便于演示，里面还有一个用于演示的任务，实际开发中，你可以把该演示任务删除，只保留 web 服务即可。
 
 ## 特别说明
 
-- `.cargo-generate-hooks`：由 cargo-generate 在生成项目阶段执行 hooks  时使用。为减少生成过程中的额外交互确认，脚本中未强制自动删除该目录；生成后的项目不会受其影响，如需保持目录整洁可安全地删除。
+- `.cargo-generate-hooks`：由 cargo-generate 在生成项目阶段执行 hooks 时使用。为减少生成过程中的额外交互确认，脚本中未强制自动删除该目录；生成后的项目不会受其影响，如需保持目录整洁可安全地删除。
 - `src/asset.rs` 与 `src/lib.rs`：未启用 `use_embed` 时会保留模块声明与提示注释，方便后续按需补全或清理。
+
+## 使用示例
+
+```
+cargo generate --git https://github.com/axumrs/axum-tpl --name my_app
+💡 tip: a new interactive UI is coming. Try it early:
+     cargo generate --try-new-ui
+
+🔸   Destination: /tmp/my_app
+🔸   project-name: my_app
+✔ 🤷   是否启用数据库(sqlx+PostgreSQL)？ · yes
+✔ 🤷   是否开启 rust-embed 支持？ · yes
+✔ 🤷   是否开启 uuid(v7) 支持？ · yes
+✔ 🤷   是否开启 chrono 支持？ · yes
+✔ 🤷   是否开启 json 支持？ · yes
+✔ 🤷   是否使用 askama 模版引擎 · yes
+```
