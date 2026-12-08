@@ -1,7 +1,7 @@
 {% if use_embed -%}
 use axum::{
     http::{StatusCode, Uri, header},
-    response::{Html, IntoResponse, Response},
+    response::{Html, IntoResponse},
 };
 use rust_embed::Embed;
 
@@ -23,10 +23,6 @@ pub async fn static_handler(uri: Uri) -> impl IntoResponse {
         return Html(content.data).into_response();
     }
 
-    return not_found().await;
-}
-
-pub async fn not_found() -> Response {
     (StatusCode::NOT_FOUND, "404").into_response()
 }
 {%- else -%}
