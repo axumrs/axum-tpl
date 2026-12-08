@@ -22,8 +22,10 @@ pub enum Error {
     Template(#[from]askama::Error),
     {%- endif %}
 
+    {% if use_db -%}
     #[error("数据库错误")]
     Database(#[from] sqlx::Error),
+    {%- endif %}
 
     #[error(transparent)]
     Other(#[from] anyhow::Error),

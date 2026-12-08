@@ -6,10 +6,16 @@ use tokio_util::sync::CancellationToken;
 async fn run() -> anyhow::Result<()> {
     let cfg = startup::load_config()?;
     startup::init_log();
+    {% if use_db -%}
     let pool = startup::connect_database(&cfg.db.dsn, cfg.db.max_conns).await?;
+    {%- endif %}
     let addr = cfg.addr.clone();
     let listener = TcpListener::bind(&addr).await?;
+    {% if use_db -%}
     let state = AppState::new_arc(cfg, pool);
+    {%- else -%}
+    let state = AppState::new_arc(cfg);
+    {%- endif %}
 
     let token = CancellationToken::new();
     let web_token = token.clone();

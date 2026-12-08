@@ -19,9 +19,11 @@ pub fn init_log() {
         .init();
 }
 
+{% if use_db -%}
 pub async fn connect_database(dsn: &str, max_conns: impl Into<u32>) -> sqlx::Result<sqlx::PgPool> {
     sqlx::postgres::PgPoolOptions::new()
         .max_connections(max_conns.into())
         .connect(dsn)
         .await
 }
+{%- endif %}

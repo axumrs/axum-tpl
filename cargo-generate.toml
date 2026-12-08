@@ -11,6 +11,11 @@ ignore = [
       "config.toml",
 ]
 
+[placeholders.use_db]
+type = "bool"
+prompt = "是否启用数据库(sqlx+PostgreSQL)？"
+default = true
+
 [placeholders.use_embed]
 type = "bool"
 prompt = "是否开启 rust-embed 支持？"
